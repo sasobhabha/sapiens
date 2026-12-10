@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN"
+  "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>Label</key>
+  <string>com.ancestral.train</string>
+  <key>ProgramArguments</key>
+  <array>
+    <string>/bin/bash</string>
+    <string>/Users/shashwath/Documents/NovelModel/ie_dlen/mac/run_mac_train.sh</string>
+  </array>
+  <key>WorkingDirectory</key>
+  <string>/Users/shashwath/Documents/NovelModel</string>
+  <key>RunAtLoad</key>
+  <true/>
+  <!-- restart only on unsuccessful exit: the trainer exits 75 at each
+       segment boundary, and 0 only once BIG700_DONE is printed -->
+  <key>KeepAlive</key>
+  <dict>
+    <key>SuccessfulExit</key>
+    <false/>
+  </dict>
+  <key>ThrottleInterval</key>
+  <integer>30</integer>
+  <key>StandardOutPath</key>
+  <string>/Users/shashwath/Documents/NovelModel/logs/launchd-train.log</string>
+  <key>StandardErrorPath</key>
+  <string>/Users/shashwath/Documents/NovelModel/logs/launchd-train.log</string>
+</dict>
+</plist>

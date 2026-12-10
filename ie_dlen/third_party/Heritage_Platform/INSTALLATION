@@ -1,0 +1,60 @@
+############################################################################
+#                                                                          #
+#                      The Sanskrit Heritage Platform                      #
+#                                                                          #
+#                               Gérard Huet                                #
+#                                                                          #
+############################################################################
+# Installation instructions                     Copyright Gérard Huet 2020 #
+############################################################################
+
+This is just a reminder for quick installation.
+A more complete installation procedure is described in file SETUP/INSTALL.
+
+0) Install OCaml (>= 4.07). See http://ocaml.org for installation
+instructions.
+
+Then install the Camplp4 processor in the corresponding distribution as follows.
+If OCaml has been installed through the OPAM package manager, then:
+
+   opam install camlp4
+
+should do the job. Alternatively, see https://github.com/ocaml/camlp4
+for download and installation instructions. You may have to install
+the auxiliary package Ocamlbuild. 
+
+Beware: camlp4 is not updated at every Ocaml distribution, so you may have 
+to settle for not the most recent version of Ocaml.
+
+1) Install the Zen computational linguistics library:
+
+   git clone https://gitlab.inria.fr/huet/Zen.git
+
+2) Install the Heritage_resources package:
+
+   git clone https://gitlab.inria.fr/huet/Heritage_Resources.git
+
+3) Install the Heritage_platform package:
+
+   git clone https://gitlab.inria.fr/huet/Heritage_Platform.git
+
+4) Create your configuration file "config" in directory SETUP.
+
+Look at the SETUP/CONFIGS directory to find examples. All fields are
+explained in SETUP/config_help.txt.
+
+5) Launch configuration in main dir
+
+   ./configure
+
+6) Launch compilation
+
+   make
+
+7) Install it
+
+   sudo make install
+
+8) Enjoy :-)
+
+Report all problems to Gerard.Huet@inria.fr

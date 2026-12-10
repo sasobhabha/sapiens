@@ -1,0 +1,19 @@
+Held-out CE on two disjoint streams (34.4M params, d512/12L/8H/kv4/ctx512)
+chat  = last 25% of HC3 human answers (same rows as the training eval)
+prose = PG19 tail past the 700 MB cap the trainer reads (never trained on)
+
+6-compact-chat-served.pt  step 2499    chat 1.3123 (1.8932 bpb)  prose 1.5346 (2.2139 bpb)
+7-control.pt              step 11200   chat 1.0018 (1.4452 bpb)  prose 2.4182 (3.4888 bpb)
+14-mac-proper-last.pt      step 78000   chat 1.0589 (1.5276 bpb)  prose 1.1802 (1.7027 bpb)
+
+7-control: same architecture/params, trained on modern bytes only (HC3),
+never on PG19 prose. 14-mac-proper: 70.2% of the stream is PG19 prose.
+
+Per-row error bars (40 rows, 95% CI) and paired difference, current minus control:
+chat   control 1.0018+-0.0443  current 1.0589+-0.0398  diff +0.0571+-0.0141 (z 7.9)
+prose  control 2.4182+-0.0731  current 1.1802+-0.0378  diff -1.2380+-0.0597 (z -40.7)
+
+Read: the 70.2% PG19 stream costs 0.057 nats on chat (5.7% relative) and
+buys 1.238 nats on prose; at 1.7027 bpb the prose number is still far
+from served-byte-level quality, so the mix move is correct in direction
+and nowhere near sufficient in absolute terms.
